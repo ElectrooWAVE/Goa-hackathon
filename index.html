@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker Goa House 2026 — Builder Pass Generator</title>
+    <meta name="description" content="Personalize & generate your official builder pass for Hacker House Goa 2026">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="main-header" class="global-header hidden">
+        <div class="header-content">
+            <div class="brand-lockup">
+                <img src="assets/dragonball.png" alt="Dragon Ball" class="brand-logo">
+                <div class="brand-text">
+                    <div class="brand-title">HACKER GOA HOUSE</div>
+                    <div class="brand-subtitle">Builder Social Card Generator</div>
+                </div>
+            </div>
+            <a href="#" id="nav-home" class="nav-home">
+                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>HOME</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <!-- PAGE 1: HOME -->
+        <section id="view-home" class="view active">
+            <div class="hero-container">
+                <img src="assets/hero.png" alt="Hacker Goa House 2026" class="hero-image">
+                <button id="btn-create-pass" class="primary-cta">CREATE MY PASS</button>
+            </div>
+            <div class="hero-footer-strip">
+                <p>#FrameInGoa • HH GOA 2026 • August 28–31, 2026 • Goa, India</p>
+                <p>Built for HH Goa 2026 builders & attendees.</p>
+            </div>
+        </section>
+
+        <!-- PAGE 2: CREATE -->
+        <section id="view-create" class="view">
+            <div class="create-content">
+                <h1 class="page-title">Hacker Goa House Builder Pass</h1>
+                <p class="page-subtitle">Personalize & generate your official builder pass for Hacker House Goa 2026</p>
+                
+                <div class="form-card">
+                    <div id="photo-dropzone" class="dropzone">
+                        <div class="dropzone-content" id="dropzone-placeholder">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="dropzone-text">Drop your photo here or click to browse</p>
+                            <p class="dropzone-subtext">JPG, PNG, WEBP or HEIC • Max 10MB</p>
+                        </div>
+                        <img id="photo-preview" class="photo-preview hidden" alt="Photo Preview">
+                        <input type="file" id="photo-input" accept="image/jpeg, image/png, image/webp, .heic" class="hidden-input">
+                    </div>
+                    <div id="error-message" class="error-message hidden"></div>
+                    
+                    <div class="form-group">
+                        <label for="input-name">Full Name</label>
+                        <input type="text" id="input-name" placeholder="e.g. Thanmay" maxlength="24">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="input-role">Stack / Role</label>
+                        <input type="text" id="input-role" placeholder="e.g. Full-Stack / Rust / AI" maxlength="24">
+                    </div>
+                    
+                    <button id="btn-generate" class="submit-btn" disabled>Generate Pass →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: RESULT -->
+        <section id="view-result" class="view">
+            <div class="result-content">
+                <h2 class="page-title">Your Builder Pass is Ready 🎉</h2>
+                
+                <div class="canvas-container">
+                    <canvas id="pass-canvas" width="1024" height="1536"></canvas>
+                </div>
+                
+                <div class="actions-container">
+                    <button id="btn-download" class="action-btn download-btn">⬇ Download Pass</button>
+                    <button id="btn-share" class="action-btn share-btn">𝕏 Share to X</button>
+                    <button id="btn-reset" class="action-btn reset-btn">↻ Generate Another Pass</button>
+                </div>
+                
+                <p class="helper-text">
+                    On mobile, 'Share to X' attaches the image directly via your device share sheet. 
+                    On desktop, the X compose window opens with your caption ready — just drag in the downloaded image.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="global-footer">
+        Hacker Goa House 2026 • Build in Goa, Ship from Paradise
+    </footer>
+
+    <!-- hidden resources for canvas drawing -->
+    <div style="display: none;">
+        <img id="source-frame" src="assets/frame.png" alt="Frame">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
